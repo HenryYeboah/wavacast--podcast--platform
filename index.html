@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WaveCast — Podcast Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 1. NAVIGATION BAR -->
+  <header>
+    <div class="logo">🎙️ WaveCast</div>
+    <nav>
+      <ul>
+        <li><a href="#" class="active">Discover</a></li>
+        <li><a href="#featured">Featured</a></li>
+        <li><a href="#trending">Trending</a></li>
+        <li><a href="#categories">Categories</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-outline" onclick="openStats()">📊 Stats</button>
+      <button class="btn-outline" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+      <button class="btn" onclick="openModal()">+ Host Show</button>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section class="hero">
+    <h1>Listen to Stories That Move You</h1>
+    <p>Stream podcasts on technology, business, science, culture, and education—or upload your own MP3 and host live.</p>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search podcasts, hosts, or topics..." />
+      <button onclick="filterPodcasts()">Search</button>
+    </div>
+  </section>
+
+  <!-- 3. FEATURED EPISODE BANNER -->
+  <section class="container" id="featured">
+    <div class="featured-banner" id="featuredBanner"></div>
+  </section>
+
+  <!-- 4. CATEGORY FILTER PILLS -->
+  <section class="categories" id="categories">
+    <button class="category-pill active" onclick="setCategory('All', this)">All</button>
+    <button class="category-pill" onclick="setCategory('Technology', this)">Technology</button>
+    <button class="category-pill" onclick="setCategory('Business', this)">Business</button>
+    <button class="category-pill" onclick="setCategory('Science', this)">Science</button>
+    <button class="category-pill" onclick="setCategory('Culture', this)">Culture</button>
+    <button class="category-pill" onclick="setCategory('Education', this)">Education</button>
+    <button class="category-pill saved-pill" onclick="setCategory('Saved', this)">♥ Saved</button>
+  </section>
+
+  <!-- 5. PODCAST GRID -->
+  <main class="container" id="trending">
+    <div class="section-title">
+      <h2>Trending Episodes</h2>
+      <div class="sort-box">
+        <span id="resultCount"></span>
+        <select id="sortSelect" onchange="filterPodcasts()">
+          <option value="default">Sort: Trending</option>
+          <option value="az">Title (A–Z)</option>
+          <option value="long">Duration (Longest)</option>
+          <option value="short">Duration (Shortest)</option>
+        </select>
+      </div>
+    </div>
+    <div class="podcast-grid" id="podcastGrid"></div>
+  </main>
+
+  <!-- 6. CREATOR CTA BANNER -->
+  <section class="container" id="host">
+    <div class="cta-banner">
+      <h2>Ready to Start Your Own Podcast?</h2>
+      <p>Upload an audio file or write a script—our built-in voice engine will broadcast it instantly.</p>
+      <button class="btn" onclick="openModal()">Create a Podcast</button>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer>
+    © 2025 WaveCast Podcast Platform. Built for Web Development Project #12.
+  </footer>
+
+  <!-- 8. TRANSCRIPT PANEL -->
+  <div class="transcript-box" id="transcriptBox">
+    <div class="transcript-header">
+      <span>📜 Live Transcript</span>
+      <button class="icon-btn" onclick="toggleTranscript()">✕</button>
+    </div>
+    <div id="transcriptList" class="transcript-list"></div>
+  </div>
+
+  <!-- 9. STICKY AUDIO PLAYER -->
+  <div class="player-bar">
+    <div class="player-info">
+      <div class="player-thumb" id="playerThumb"></div>
+      <div class="player-meta">
+        <div class="player-title" id="playerTitle">Select an episode to play</div>
+        <div class="player-host" id="playerHost">WaveCast</div>
+      </div>
+    </div>
+
+    <div class="player-controls">
+      <div class="control-buttons">
+        <button class="icon-btn" onclick="seek(-1)" title="Previous">⏮</button>
+        <button class="main-play-btn" id="playPauseBtn" onclick="togglePlay()">▶</button>
+        <button class="icon-btn" onclick="seek(1)" title="Next">⏭</button>
+        <button class="mini-btn" id="queueBtn" onclick="toggleQueue()" title="Auto-play next">🔁 Next: ON</button>
+        <div class="waveform" id="waveform">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="progress-container">
+        <span id="currentTime">0:00</span>
+        <div class="progress-bar" onclick="setProgress(event)">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span id="totalTime">0:00</span>
+      </div>
+    </div>
+
+    <div class="player-extra">
+      <select id="voiceSelect" class="mini-select" onchange="changeVoice()" title="Voice tone">
+        <option value="default">Voice: Default</option>
+        <option value="female">Voice: Female</option>
+        <option value="male">Voice: Male</option>
+      </select>
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.8" oninput="changeVolume(this.value)" title="Volume" />
+      <button class="speed-btn" onclick="cycleSpeed()" id="speedBtn">1x</button>
+      <button class="icon-btn" onclick="toggleTranscript()" title="Transcript">📜</button>
+    </div>
+  </div>
+
+  <!-- 10. HOST NEW PODCAST MODAL -->
+  <div class="modal-overlay" id="podcastModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🎙️ Host a New Podcast</h3>
+        <button class="icon-btn" onclick="closeModal()">✕</button>
+      </div>
+      <form onsubmit="addPodcast(event)">
+        <label>Episode Title</label>
+        <input type="text" id="newTitle" required placeholder="e.g. Web Development Tips" />
+
+        <label>Host Name</label>
+        <input type="text" id="newHost" required placeholder="e.g. Henry Agyei" />
+
+        <label>Category</label>
+        <select id="newCategory">
+          <option>Technology</option>
+          <option>Business</option>
+          <option>Science</option>
+          <option>Culture</option>
+          <option>Education</option>
+        </select>
+
+        <label>Upload MP3 / Audio File (Optional — plays real recording)</label>
+        <input type="file" id="newAudioFile" accept="audio/*" />
+
+        <label>Or Script / Show Notes (Spoken aloud by AI Voice)</label>
+        <textarea id="newScript" rows="4" placeholder="Write what the host says... Each sentence becomes playable audio."></textarea>
+
+        <button type="submit" class="btn" style="width:100%; margin-top:1rem;">Publish Episode</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 11. ANALYTICS DASHBOARD MODAL -->
+  <div class="modal-overlay" id="statsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>📊 Creator Analytics</h3>
+        <button class="icon-btn" onclick="closeStats()">✕</button>
+      </div>
+      <div id="statsContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
