@@ -1,4 +1,4 @@
-const defaultPodcasts = [
+const defaultEpisodes = [
   {
     id: 1,
     title: "The Future of AI Agents",
@@ -6,13 +6,13 @@ const defaultPodcasts = [
     category: "Technology",
     duration: 1840,
     plays: 12400,
+    status: "published",
     image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    audioUrl: null,
     sentences: [
       "Welcome to WaveCast. I am Sarah Chen, and today we talk about the future of AI agents.",
-      "Unlike basic chatbots that answer one question, AI agents can plan multi-step tasks and use tools on their own.",
-      "Soon, agents will help developers write code, book flights, and manage business workflows.",
-      "The biggest challenge is making sure these agents are safe, transparent, and reliable.",
-      "Thanks for listening to WaveCast."
+      "Unlike basic chatbots, AI agents can plan multi-step tasks and use tools on their own.",
+      "The biggest challenge is making sure these agents are safe, transparent, and reliable."
     ]
   },
   {
@@ -22,12 +22,12 @@ const defaultPodcasts = [
     category: "Business",
     duration: 1450,
     plays: 8900,
+    status: "published",
     image: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=600&q=80",
+    audioUrl: null,
     sentences: [
       "Hello and welcome to WaveCast Business. I am Marcus Vance.",
-      "Today we discuss building software as a service without venture capital.",
       "Bootstrapping means solving a painful problem and charging customers from day one.",
-      "Focus on keeping costs low and talking directly to your first ten users.",
       "Steady growth beats chasing vanity metrics."
     ]
   },
@@ -38,29 +38,29 @@ const defaultPodcasts = [
     category: "Science",
     duration: 2100,
     plays: 15200,
+    status: "published",
     image: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=600&q=80",
+    audioUrl: null,
     sentences: [
       "Welcome to the science hour. I am Dr. Elena Rostova.",
-      "Today we explore black holes and the strange nature of quantum time.",
       "Near a black hole, gravity is so strong that time slows down relative to outside observers.",
-      "At the quantum level, time may be broken into tiny discrete ticks.",
       "Understanding both worlds is one of the greatest mysteries in physics."
     ]
   },
   {
     id: 4,
-    title: "Design Systems in 2025",
-    host: "David Kim",
-    category: "Technology",
-    duration: 1320,
-    plays: 6100,
-    image: "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=600&q=80",
+    title: "How to Learn Anything Faster",
+    host: "Prof. Liam Reid",
+    category: "Education",
+    duration: 1180,
+    plays: 18700,
+    status: "published",
+    image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80",
+    audioUrl: null,
     sentences: [
-      "Welcome to WaveCast Design. I am David Kim.",
-      "A design system is more than a folder of buttons and colors.",
-      "Great design systems combine accessible components, clear docs, and reusable code.",
-      "This helps teams ship faster while keeping the user experience consistent.",
-      "Start small by documenting your core components first."
+      "Hello learners. I am Professor Liam Reid.",
+      "The secret to learning faster is active recall and spaced repetition.",
+      "Test yourself from memory instead of re-reading your notes."
     ]
   },
   {
@@ -70,84 +70,77 @@ const defaultPodcasts = [
     category: "Culture",
     duration: 1950,
     plays: 9300,
+    status: "published",
     image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
+    audioUrl: null,
     sentences: [
       "Welcome to Culture Stories. I am Amara Okafor.",
       "Many ancient settlements were designed around walkability and public squares.",
-      "Modern cities are returning to these ideas with green spaces and mixed-use neighborhoods.",
       "History reminds us that good cities are built for people, not just cars."
-    ]
-  },
-  {
-    id: 6,
-    title: "How to Learn Anything Faster",
-    host: "Prof. Liam Reid",
-    category: "Education",
-    duration: 1180,
-    plays: 18700,
-    image: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=600&q=80",
-    sentences: [
-      "Hello learners. I am Professor Liam Reid.",
-      "The secret to learning faster is active recall and spaced repetition.",
-      "Close your book and test yourself from memory instead of re-reading.",
-      "Review after one day, three days, and one week to lock it into long-term memory."
-    ]
-  },
-  {
-    id: 7,
-    title: "Cybersecurity Weekly",
-    host: "Nadia Al-Mansoor",
-    category: "Technology",
-    duration: 1620,
-    plays: 7500,
-    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80",
-    sentences: [
-      "This is Cybersecurity Weekly. I am Nadia Al-Mansoor.",
-      "This week we cover passkeys and multi-factor authentication.",
-      "Passwords alone are no longer enough to protect online accounts.",
-      "Always enable two-step verification and keep software updated."
-    ]
-  },
-  {
-    id: 8,
-    title: "Venture Capital Decoded",
-    host: "James Sterling",
-    category: "Business",
-    duration: 1740,
-    plays: 5800,
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
-    sentences: [
-      "Welcome to Venture Capital Decoded. I am James Sterling.",
-      "Investors look at three things: founding team, market size, and traction.",
-      "A great pitch deck tells a clear story about the problem and your solution.",
-      "Venture capital is fuel for growth, not a substitute for a business model."
     ]
   }
 ];
 
-let customPodcasts = JSON.parse(localStorage.getItem("wavecast_custom") || "[]");
-let podcasts = [...customPodcasts, ...defaultPodcasts];
-let savedIds = JSON.parse(localStorage.getItem("wavecast_saved") || "[]");
+const stepData = {
+  1: {
+    badge: "STEP 1 OF 5",
+    icon: "⬆️",
+    title: "Upload your episode",
+    text: "Add your MP3 or WAV audio file, or write a script and let WaveCast's built-in voice engine generate playable audio automatically."
+  },
+  2: {
+    badge: "STEP 2 OF 5",
+    icon: "📅",
+    title: "Publish or schedule",
+    text: "Publish immediately for your listeners or schedule episodes ahead of time to go live automatically."
+  },
+  3: {
+    badge: "STEP 3 OF 5",
+    icon: "📡",
+    title: "Create your RSS feed",
+    text: "WaveCast creates and updates your RSS feed every time you publish. Copy one link for every platform."
+  },
+  4: {
+    badge: "STEP 4 OF 5",
+    icon: "🌐",
+    title: "Get listed in podcast apps",
+    text: "Submit your show to Spotify, Apple Podcasts, YouTube Music, and Amazon Music in a few clicks."
+  },
+  5: {
+    badge: "STEP 5 OF 5",
+    icon: "📊",
+    title: "Track your growth",
+    text: "Watch plays, category trends, saved favorites, and listener activity update in your Creator Studio."
+  }
+};
+
+let users = JSON.parse(localStorage.getItem("wc2_users") || "[]");
+let currentUser = JSON.parse(localStorage.getItem("wc2_user") || "null");
+let customEpisodes = JSON.parse(localStorage.getItem("wc2_custom") || "[]");
+let savedIds = JSON.parse(localStorage.getItem("wc2_saved") || "[]");
+let episodes = [...customEpisodes, ...defaultEpisodes];
+
+let authMode = "signup";
 let currentCategory = "All";
-let currentPodcast = null;
+let currentEpisode = null;
 let currentSentenceIndex = 0;
 let isPlaying = false;
-let currentSeconds = 0;
-let progressTimer = null;
-let speedIndex = 0;
 let autoQueue = true;
-let selectedVoiceTone = "default";
+let currentSeconds = 0;
+let speedIndex = 0;
+let progressTimer = null;
 const speeds = [1, 1.25, 1.5, 2];
-const audioPlayer = new Audio();
+const audioEl = new Audio();
 
-function saveState() {
-  // Save custom metadata (blob audio URLs only live in current session)
-  const storable = podcasts.filter(p => p.isCustom).map(p => ({
-    ...p,
-    audioUrl: p.audioUrl && p.audioUrl.startsWith("blob:") ? null : p.audioUrl
+function saveAll() {
+  localStorage.setItem("wc2_users", JSON.stringify(users));
+  localStorage.setItem("wc2_user", JSON.stringify(currentUser));
+  localStorage.setItem("wc2_saved", JSON.stringify(savedIds));
+  const storable = episodes.filter(e => e.isCustom).map(e => ({
+    ...e,
+    audioUrl: e.audioUrl && e.audioUrl.startsWith("blob:") ? null : e.audioUrl
   }));
-  localStorage.setItem("wavecast_custom", JSON.stringify(storable));
-  localStorage.setItem("wavecast_saved", JSON.stringify(savedIds));
+  localStorage.setItem("wc2_custom", JSON.stringify(storable));
 }
 
 function formatTime(sec) {
@@ -161,55 +154,265 @@ function formatPlays(n) {
   return n >= 1000 ? (n / 1000).toFixed(1) + "k" : n;
 }
 
-function renderFeatured() {
-  const banner = document.getElementById("featuredBanner");
-  const top = [...podcasts].sort((a, b) => b.plays - a.plays)[0];
-  if (!top) return;
-  banner.innerHTML = `
-    <div class="featured-left">
-      <div class="featured-cover" style="background-image:url('${top.image}')"></div>
-      <div>
-        <span class="featured-badge">🔥 Featured Episode</span>
-        <h3>${top.title}</h3>
-        <p>Hosted by ${top.host} • ${top.category} • ▶ ${formatPlays(top.plays)} plays</p>
-      </div>
-    </div>
-    <button class="btn" onclick="selectPodcast(${top.id})">▶ Play Featured</button>
-  `;
+// MOBILE MENU & THEME
+function toggleMobileMenu() {
+  document.getElementById("navLinks").classList.toggle("open");
 }
 
-function renderPodcasts(list) {
-  const grid = document.getElementById("podcastGrid");
-  document.getElementById("resultCount").textContent = `Showing ${list.length} episodes`;
+function toggleTheme() {
+  const html = document.documentElement;
+  const isLight = html.getAttribute("data-theme") === "light";
+  html.setAttribute("data-theme", isLight ? "dark" : "light");
+  document.getElementById("themeBtn").textContent = isLight ? "☀️" : "🌙";
+}
 
-  if (list.length === 0) {
-    grid.innerHTML = `<p style="color: var(--muted); grid-column: 1/-1;">No episodes found. Try another category or search.</p>`;
+// INTERACTIVE STEPS
+function setStep(num, btn) {
+  document.querySelectorAll(".step-tab").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  const d = stepData[num];
+  document.getElementById("previewBadge").textContent = d.badge;
+  document.getElementById("previewIcon").textContent = d.icon;
+  document.getElementById("previewTitle").textContent = d.title;
+  document.getElementById("previewText").textContent = d.text;
+}
+
+// AUTH
+function openAuth(mode) {
+  authMode = mode;
+  updateAuthModal();
+  document.getElementById("authModal").classList.add("open");
+}
+
+function closeAuth() {
+  document.getElementById("authModal").classList.remove("open");
+}
+
+function toggleAuthMode() {
+  authMode = authMode === "signup" ? "login" : "signup";
+  updateAuthModal();
+}
+
+function updateAuthModal() {
+  const isSignup = authMode === "signup";
+  document.getElementById("authTitle").textContent = isSignup ? "Create Your Free Account" : "Welcome Back";
+  document.getElementById("authSubtitle").textContent = isSignup
+    ? "Start hosting your podcast in under a minute."
+    : "Log in to open your Creator Studio.";
+  document.getElementById("authNameGroup").style.display = isSignup ? "block" : "none";
+  document.getElementById("authSubmitBtn").textContent = isSignup ? "Create Account" : "Log In";
+  document.getElementById("authSwitchText").textContent = isSignup ? "Already have an account?" : "Need an account?";
+  document.getElementById("authSwitchBtn").textContent = isSignup ? "Log In" : "Sign Up Free";
+}
+
+function submitAuth(e) {
+  e.preventDefault();
+  const email = document.getElementById("authEmail").value.trim().toLowerCase();
+  const password = document.getElementById("authPassword").value;
+  const name = document.getElementById("authName")?.value.trim();
+
+  if (authMode === "signup") {
+    if (!name) return alert("Please enter your full name.");
+    if (users.find(u => u.email === email)) {
+      alert("Account already exists. Please log in.");
+      authMode = "login";
+      updateAuthModal();
+      return;
+    }
+    users.push({ name, email, password });
+    currentUser = { name, email };
+  } else {
+    const found = users.find(u => u.email === email && u.password === password);
+    if (!found) return alert("Invalid email or password.");
+    currentUser = { name: found.name, email: found.email };
+  }
+
+  saveAll();
+  closeAuth();
+  syncUI();
+  e.target.reset();
+}
+
+function loginDemo() {
+  currentUser = { name: "Henry Yeboah", email: "henry@wavecast.fm" };
+  saveAll();
+  closeAuth();
+  syncUI();
+  document.getElementById("studio").scrollIntoView({ behavior: "smooth" });
+}
+
+function logout() {
+  currentUser = null;
+  saveAll();
+  syncUI();
+}
+
+function syncUI() {
+  const loggedIn = !!currentUser;
+  document.getElementById("lockedBanner").style.display = loggedIn ? "none" : "block";
+  document.getElementById("dashboardArea").style.display = loggedIn ? "block" : "none";
+  document.getElementById("studioAuthBtn").style.display = loggedIn ? "none" : "inline-block";
+  document.getElementById("demoBtn").style.display = loggedIn ? "none" : "inline-block";
+  document.getElementById("logoutBtn").style.display = loggedIn ? "inline-block" : "none";
+
+  const navAuthBtn = document.getElementById("navAuthBtn");
+  const navStartBtn = document.getElementById("navStartBtn");
+
+  if (loggedIn) {
+    navAuthBtn.textContent = `Hi, ${currentUser.name.split(" ")[0]}`;
+    navAuthBtn.onclick = () => document.getElementById("studio").scrollIntoView({ behavior: "smooth" });
+    navStartBtn.textContent = "Open Studio";
+    navStartBtn.onclick = () => document.getElementById("studio").scrollIntoView({ behavior: "smooth" });
+    document.getElementById("studioSubtitle").textContent = `Welcome back, ${currentUser.name}! Manage your episodes below.`;
+    const slug = currentUser.email.split("@")[0];
+    document.getElementById("rssUrl").textContent = `https://wavecast.fm/feed/${slug}.xml`;
+  } else {
+    navAuthBtn.textContent = "Log In";
+    navAuthBtn.onclick = () => openAuth("login");
+    navStartBtn.textContent = "Start Free";
+    navStartBtn.onclick = () => openAuth("signup");
+    document.getElementById("studioSubtitle").textContent = "Sign in or create a free account to publish episodes and view analytics.";
+  }
+
+  renderAnalytics();
+  renderDirectory();
+}
+
+// PUBLISH EPISODE
+function publishEpisode(e) {
+  e.preventDefault();
+  if (!currentUser) return openAuth("signup");
+
+  const title = document.getElementById("epTitle").value.trim();
+  const host = document.getElementById("epHost").value.trim();
+  const category = document.getElementById("epCategory").value;
+  const status = document.getElementById("epSchedule").value;
+  const image = document.getElementById("epCover").value;
+  const script = document.getElementById("epScript").value.trim();
+  const file = document.getElementById("epFile").files[0];
+
+  const sentences = script
+    ? script.split(/(?<=[.!?])\s+/).filter(Boolean)
+    : ["This episode plays an uploaded audio recording."];
+
+  const newEp = {
+    id: Date.now(),
+    title,
+    host,
+    category,
+    duration: Math.max(60, sentences.length * 15),
+    plays: 1,
+    status,
+    image,
+    audioUrl: file ? URL.createObjectURL(file) : null,
+    sentences,
+    isCustom: true
+  };
+
+  episodes.unshift(newEp);
+  saveAll();
+  renderAnalytics();
+  renderDirectory();
+  e.target.reset();
+  selectEpisode(newEp.id);
+}
+
+function deleteEpisode(id) {
+  episodes = episodes.filter(e => e.id !== id);
+  saveAll();
+  renderAnalytics();
+  renderDirectory();
+}
+
+function copyRss() {
+  const url = document.getElementById("rssUrl").textContent;
+  navigator.clipboard?.writeText(url);
+  alert("RSS Feed link copied:\n" + url);
+}
+
+// ANALYTICS
+function renderAnalytics() {
+  const totalEps = episodes.length;
+  const totalPlays = episodes.reduce((s, e) => s + e.plays, 0);
+  document.getElementById("kpiEpisodes").textContent = totalEps;
+  document.getElementById("kpiPlays").textContent = formatPlays(totalPlays);
+  document.getElementById("kpiSaved").textContent = savedIds.length;
+
+  const counts = {};
+  episodes.forEach(e => { counts[e.category] = (counts[e.category] || 0) + 1; });
+  const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+  document.getElementById("kpiTopCat").textContent = sorted[0] ? sorted[0][0] : "—";
+
+  const max = sorted[0]?.[1] || 1;
+  document.getElementById("categoryBars").innerHTML = sorted.map(([cat, count]) => `
+    <div class="bar-item">
+      <div class="bar-top"><span>${cat}</span><strong>${count}</strong></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${(count / max) * 100}%"></div></div>
+    </div>
+  `).join("");
+
+  const myList = episodes.filter(e => e.isCustom);
+  const listEl = document.getElementById("myEpisodesList");
+  if (!myList.length) {
+    listEl.innerHTML = `<p style="color:var(--muted); font-size:0.85rem;">No custom episodes published yet. Use the form to upload your first show!</p>`;
+  } else {
+    listEl.innerHTML = myList.map(ep => `
+      <div class="my-ep-row">
+        <div>
+          <strong>${ep.title}</strong>
+          <span style="color:var(--muted);">• ${ep.status}</span>
+        </div>
+        <button class="del-btn" onclick="deleteEpisode(${ep.id})" title="Delete">🗑</button>
+      </div>
+    `).join("");
+  }
+}
+
+// DIRECTORY
+function setCategory(cat, btn) {
+  currentCategory = cat;
+  document.querySelectorAll("#categoryPills .pill").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  renderDirectory();
+}
+
+function renderDirectory() {
+  const query = (document.getElementById("searchInput")?.value || "").toLowerCase();
+  const filtered = episodes.filter(ep => {
+    const matchCat =
+      currentCategory === "All" ||
+      (currentCategory === "Saved" ? savedIds.includes(ep.id) : ep.category === currentCategory);
+    const matchSearch =
+      ep.title.toLowerCase().includes(query) ||
+      ep.host.toLowerCase().includes(query) ||
+      ep.category.toLowerCase().includes(query);
+    return matchCat && matchSearch;
+  });
+
+  const grid = document.getElementById("podcastGrid");
+  if (!filtered.length) {
+    grid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1;">No episodes match your search.</p>`;
     return;
   }
 
-  grid.innerHTML = list.map(p => {
-    const isSaved = savedIds.includes(p.id);
-    const delBtn = p.isCustom
-      ? `<button class="delete-btn" onclick="deletePodcast(${p.id})" title="Delete">🗑</button>`
-      : "";
-    const mp3Badge = p.audioUrl ? `<span class="badge-mp3">🎵 MP3 Audio</span>` : "";
+  grid.innerHTML = filtered.map(ep => {
+    const saved = savedIds.includes(ep.id);
+    const badge = ep.status === "scheduled" ? `<span class="tag">📅 Scheduled</span>` : `<span class="tag">${ep.category}</span>`;
     return `
       <div class="card">
-        <div class="card-img" style="background-image: url('${p.image}')">
-          ${delBtn}
-          <button class="save-btn ${isSaved ? "saved" : ""}" onclick="toggleSave(${p.id})">♥</button>
-          ${mp3Badge}
-          <div class="play-overlay" onclick="selectPodcast(${p.id})">
+        <div class="card-img" style="background-image:url('${ep.image}')">
+          <button class="save-btn ${saved ? "saved" : ""}" onclick="toggleSave(${ep.id})">♥</button>
+          <div class="play-overlay" onclick="selectEpisode(${ep.id})">
             <div class="play-circle">▶</div>
           </div>
         </div>
         <div class="card-body">
-          <span class="tag">${p.category}</span>
-          <h3>${p.title}</h3>
-          <p class="host">Hosted by ${p.host}</p>
+          ${badge}
+          <h3>${ep.title}</h3>
+          <p class="host">Hosted by ${ep.host}</p>
           <div class="card-footer">
-            <span>⏱ ${formatTime(p.duration)}</span>
-            <span>▶ ${formatPlays(p.plays)} plays</span>
+            <span>⏱ ${formatTime(ep.duration)}</span>
+            <span>▶ ${formatPlays(ep.plays)} plays</span>
           </div>
         </div>
       </div>
@@ -217,225 +420,113 @@ function renderPodcasts(list) {
   }).join("");
 }
 
-function getFilteredList() {
-  const query = document.getElementById("searchInput").value.toLowerCase();
-  const sort = document.getElementById("sortSelect").value;
-
-  let filtered = podcasts.filter(p => {
-    const matchesCategory =
-      currentCategory === "All" ||
-      (currentCategory === "Saved" ? savedIds.includes(p.id) : p.category === currentCategory);
-    const matchesSearch =
-      p.title.toLowerCase().includes(query) ||
-      p.host.toLowerCase().includes(query) ||
-      p.category.toLowerCase().includes(query);
-    return matchesCategory && matchesSearch;
-  });
-
-  if (sort === "az") filtered.sort((a, b) => a.title.localeCompare(b.title));
-  if (sort === "long") filtered.sort((a, b) => b.duration - a.duration);
-  if (sort === "short") filtered.sort((a, b) => a.duration - b.duration);
-  return filtered;
-}
-
-function filterPodcasts() {
-  renderPodcasts(getFilteredList());
-  renderFeatured();
-}
-
-function setCategory(cat, btnElement) {
-  currentCategory = cat;
-  document.querySelectorAll(".category-pill").forEach(b => b.classList.remove("active"));
-  btnElement.classList.add("active");
-  filterPodcasts();
-}
-
 function toggleSave(id) {
   if (savedIds.includes(id)) savedIds = savedIds.filter(x => x !== id);
   else savedIds.push(id);
-  saveState();
-  filterPodcasts();
+  saveAll();
+  renderAnalytics();
+  renderDirectory();
 }
 
-function deletePodcast(id) {
-  podcasts = podcasts.filter(p => p.id !== id);
-  savedIds = savedIds.filter(x => x !== id);
-  saveState();
-  filterPodcasts();
+// PLAYER
+function stopPlayback() {
+  window.speechSynthesis.cancel();
+  audioEl.pause();
 }
 
-function renderTranscript() {
-  const list = document.getElementById("transcriptList");
-  if (!currentPodcast) {
-    list.innerHTML = "<p>Select an episode to view transcript.</p>";
-    return;
+function selectEpisode(id) {
+  const ep = episodes.find(e => e.id === id);
+  if (!ep) return;
+
+  stopPlayback();
+  currentEpisode = ep;
+  currentSentenceIndex = 0;
+  currentSeconds = 0;
+  isPlaying = true;
+  ep.plays += 1;
+  saveAll();
+  renderAnalytics();
+  renderDirectory();
+
+  document.getElementById("playerTitle").textContent = ep.title;
+  document.getElementById("playerHost").textContent = ep.host;
+  document.getElementById("playerThumb").style.backgroundImage = `url('${ep.image}')`;
+  document.getElementById("playPauseBtn").textContent = "⏸";
+  document.getElementById("currentTime").textContent = "0:00";
+  document.getElementById("totalTime").textContent = formatTime(ep.duration);
+  document.getElementById("progressFill").style.width = "0%";
+
+  if (ep.audioUrl) {
+    audioEl.src = ep.audioUrl;
+    audioEl.playbackRate = speeds[speedIndex];
+    audioEl.volume = parseFloat(document.getElementById("volumeSlider").value);
+    audioEl.play();
+  } else {
+    speakSentence(ep.sentences, 0);
   }
-  const lines = currentPodcast.sentences || ["Audio episode playing."];
-  list.innerHTML = lines.map((line, idx) => `
-    <div class="transcript-line ${idx === currentSentenceIndex ? "active" : ""}">
-      ${idx + 1}. ${line}
-    </div>
-  `).join("");
 }
 
-function toggleTranscript() {
-  const box = document.getElementById("transcriptBox");
-  const isOpen = box.style.display === "flex";
-  box.style.display = isOpen ? "none" : "flex";
-  if (!isOpen) renderTranscript();
-}
-
-function stopAllAudio() {
+function speakSentence(sentences, idx) {
+  if (!isPlaying || !currentEpisode) return;
   window.speechSynthesis.cancel();
-  audioPlayer.pause();
-}
-
-function updateWaveform() {
-  const wf = document.getElementById("waveform");
-  if (isPlaying) wf.classList.add("playing");
-  else wf.classList.remove("playing");
-}
-
-function speakCurrentSentence() {
-  if (!currentPodcast) return;
-  window.speechSynthesis.cancel();
-
-  const sentences = currentPodcast.sentences || [];
-  if (currentSentenceIndex >= sentences.length) {
+  if (idx >= sentences.length) {
     finishEpisode();
     return;
   }
-
-  renderTranscript();
-  const utter = new SpeechSynthesisUtterance(sentences[currentSentenceIndex]);
-  utter.lang = "en-US";
+  const utter = new SpeechSynthesisUtterance(sentences[idx]);
   utter.rate = speeds[speedIndex];
   utter.volume = parseFloat(document.getElementById("volumeSlider").value);
-
-  const voices = window.speechSynthesis.getVoices();
-  if (voices.length) {
-    if (selectedVoiceTone === "female") {
-      const v = voices.find(v => /female|zira|samantha|victoria|karen/i.test(v.name));
-      if (v) utter.voice = v;
-    } else if (selectedVoiceTone === "male") {
-      const v = voices.find(v => /male|david|daniel|alex|george/i.test(v.name));
-      if (v) utter.voice = v;
-    }
-  }
-
   utter.onend = () => {
     if (!isPlaying) return;
-    currentSentenceIndex++;
-    if (currentSentenceIndex < sentences.length) speakCurrentSentence();
-    else finishEpisode();
+    speakSentence(sentences, idx + 1);
   };
-
   window.speechSynthesis.speak(utter);
 }
 
 function finishEpisode() {
   if (autoQueue) {
-    const list = getFilteredList();
-    const idx = list.findIndex(p => p.id === currentPodcast?.id);
-    if (idx !== -1 && idx + 1 < list.length) {
-      selectPodcast(list[idx + 1].id);
+    const idx = episodes.findIndex(e => e.id === currentEpisode?.id);
+    if (idx !== -1 && idx + 1 < episodes.length) {
+      selectEpisode(episodes[idx + 1].id);
       return;
     }
   }
   isPlaying = false;
   document.getElementById("playPauseBtn").textContent = "▶";
-  updateWaveform();
-}
-
-function selectPodcast(id) {
-  const podcast = podcasts.find(p => p.id === id);
-  if (!podcast) return;
-
-  stopAllAudio();
-  currentPodcast = podcast;
-  currentSentenceIndex = 0;
-  currentSeconds = 0;
-  isPlaying = true;
-
-  podcast.plays += 1;
-  saveState();
-  filterPodcasts();
-
-  document.getElementById("playerTitle").textContent = podcast.title;
-  document.getElementById("playerHost").textContent = podcast.host;
-  document.getElementById("playerThumb").style.backgroundImage = `url('${podcast.image}')`;
-  document.getElementById("totalTime").textContent = formatTime(podcast.duration);
-  document.getElementById("playPauseBtn").textContent = "⏸";
-  document.getElementById("currentTime").textContent = "0:00";
-  document.getElementById("progressFill").style.width = "0%";
-
-  updateWaveform();
-  renderTranscript();
-
-  if (podcast.audioUrl) {
-    audioPlayer.src = podcast.audioUrl;
-    audioPlayer.volume = parseFloat(document.getElementById("volumeSlider").value);
-    audioPlayer.playbackRate = speeds[speedIndex];
-    audioPlayer.play();
-  } else {
-    speakCurrentSentence();
-  }
 }
 
 function togglePlay() {
-  if (!currentPodcast) {
-    selectPodcast(podcasts[0].id);
-    return;
-  }
+  if (!currentEpisode) return selectEpisode(episodes[0].id);
   if (isPlaying) {
     isPlaying = false;
-    stopAllAudio();
+    stopPlayback();
     document.getElementById("playPauseBtn").textContent = "▶";
   } else {
     isPlaying = true;
     document.getElementById("playPauseBtn").textContent = "⏸";
-    if (currentPodcast.audioUrl) {
-      audioPlayer.play();
-    } else {
-      speakCurrentSentence();
-    }
+    if (currentEpisode.audioUrl) audioEl.play();
+    else speakSentence(currentEpisode.sentences, 0);
   }
-  updateWaveform();
 }
 
 function seek(step) {
-  if (!currentPodcast) return;
-  if (currentPodcast.audioUrl) {
-    audioPlayer.currentTime = Math.max(0, Math.min(audioPlayer.duration || 0, audioPlayer.currentTime + step * 10));
+  if (!currentEpisode) return;
+  if (currentEpisode.audioUrl) {
+    audioEl.currentTime = Math.max(0, Math.min(audioEl.duration || 0, audioEl.currentTime + step * 10));
     return;
   }
-  const max = (currentPodcast.sentences?.length || 1) - 1;
+  const max = (currentEpisode.sentences?.length || 1) - 1;
   currentSentenceIndex = Math.max(0, Math.min(max, currentSentenceIndex + step));
-  if (isPlaying) speakCurrentSentence();
-  else renderTranscript();
+  if (isPlaying) speakSentence(currentEpisode.sentences, currentSentenceIndex);
 }
 
 function setProgress(e) {
-  if (!currentPodcast) return;
+  if (!currentEpisode) return;
   const pct = Math.min(1, Math.max(0, e.offsetX / e.currentTarget.clientWidth));
-  if (currentPodcast.audioUrl) {
-    audioPlayer.currentTime = pct * (audioPlayer.duration || 0);
-    return;
+  if (currentEpisode.audioUrl && audioEl.duration) {
+    audioEl.currentTime = pct * audioEl.duration;
   }
-  const total = currentPodcast.sentences?.length || 1;
-  currentSentenceIndex = Math.min(total - 1, Math.floor(pct * total));
-  currentSeconds = Math.floor(pct * currentPodcast.duration);
   document.getElementById("progressFill").style.width = `${pct * 100}%`;
-  document.getElementById("currentTime").textContent = formatTime(currentSeconds);
-  if (isPlaying) speakCurrentSentence();
-  else renderTranscript();
-}
-
-function cycleSpeed() {
-  speedIndex = (speedIndex + 1) % speeds.length;
-  document.getElementById("speedBtn").textContent = speeds[speedIndex] + "x";
-  audioPlayer.playbackRate = speeds[speedIndex];
-  if (isPlaying && currentPodcast && !currentPodcast.audioUrl) speakCurrentSentence();
 }
 
 function toggleQueue() {
@@ -445,145 +536,38 @@ function toggleQueue() {
   btn.classList.toggle("active", autoQueue);
 }
 
-function changeVoice() {
-  selectedVoiceTone = document.getElementById("voiceSelect").value;
-  if (isPlaying && currentPodcast && !currentPodcast.audioUrl) speakCurrentSentence();
+function cycleSpeed() {
+  speedIndex = (speedIndex + 1) % speeds.length;
+  document.getElementById("speedBtn").textContent = speeds[speedIndex] + "x";
+  audioEl.playbackRate = speeds[speedIndex];
 }
 
 function changeVolume(val) {
-  audioPlayer.volume = parseFloat(val);
-  if (isPlaying && currentPodcast && !currentPodcast.audioUrl) speakCurrentSentence();
+  audioEl.volume = parseFloat(val);
 }
 
-function toggleTheme() {
-  const html = document.documentElement;
-  const isDark = html.getAttribute("data-theme") === "dark";
-  html.setAttribute("data-theme", isDark ? "light" : "dark");
-  document.getElementById("themeBtn").textContent = isDark ? "🌙 Dark" : "☀️ Light";
-}
-
-function openModal() {
-  document.getElementById("podcastModal").classList.add("open");
-}
-
-function closeModal() {
-  document.getElementById("podcastModal").classList.remove("open");
-}
-
-function addPodcast(e) {
-  e.preventDefault();
-  const title = document.getElementById("newTitle").value.trim();
-  const host = document.getElementById("newHost").value.trim();
-  const category = document.getElementById("newCategory").value;
-  const script = document.getElementById("newScript").value.trim();
-  const fileInput = document.getElementById("newAudioFile");
-  const file = fileInput.files[0];
-
-  const sentences = script
-    ? script.split(/(?<=[.!?])\s+/).filter(s => s.length > 0)
-    : ["This episode plays an uploaded audio recording."];
-
-  const newPodcast = {
-    id: Date.now(),
-    title,
-    host,
-    category,
-    duration: Math.max(60, sentences.length * 15),
-    plays: 1,
-    image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80",
-    sentences,
-    isCustom: true,
-    audioUrl: file ? URL.createObjectURL(file) : null
-  };
-
-  podcasts.unshift(newPodcast);
-  saveState();
-  filterPodcasts();
-  closeModal();
-  e.target.reset();
-  selectPodcast(newPodcast.id);
-}
-
-function openStats() {
-  const modal = document.getElementById("statsModal");
-  const content = document.getElementById("statsContent");
-
-  const totalShows = podcasts.length;
-  const totalPlays = podcasts.reduce((sum, p) => sum + p.plays, 0);
-  const totalSaved = savedIds.length;
-  const totalDuration = podcasts.reduce((sum, p) => sum + p.duration, 0);
-
-  // Category breakdown
-  const catCounts = {};
-  podcasts.forEach(p => { catCounts[p.category] = (catCounts[p.category] || 0) + 1; });
-  const maxCat = Math.max(...Object.values(catCounts), 1);
-
-  const barsHtml = Object.entries(catCounts).map(([cat, count]) => `
-    <div class="bar-row">
-      <div style="display:flex; justify-content:space-between;">
-        <span>${cat}</span><strong>${count}</strong>
-      </div>
-      <div class="bar-track">
-        <div class="bar-fill" style="width:${(count / maxCat) * 100}%"></div>
-      </div>
-    </div>
-  `).join("");
-
-  content.innerHTML = `
-    <div class="stats-grid">
-      <div class="stat-card"><strong>${totalShows}</strong><span>Total Episodes</span></div>
-      <div class="stat-card"><strong>${formatPlays(totalPlays)}</strong><span>Total Plays</span></div>
-      <div class="stat-card"><strong>${totalSaved}</strong><span>Saved Favorites</span></div>
-      <div class="stat-card"><strong>${Math.round(totalDuration / 60)}m</strong><span>Total Content</span></div>
-    </div>
-    <h4 style="margin-bottom:0.6rem; font-size:0.9rem; color:var(--muted);">EPISODES BY CATEGORY</h4>
-    ${barsHtml}
-  `;
-  modal.classList.add("open");
-}
-
-function closeStats() {
-  document.getElementById("statsModal").classList.remove("open");
-}
-
-// Audio element listeners for uploaded MP3s
-audioPlayer.addEventListener("timeupdate", () => {
-  if (!currentPodcast || !currentPodcast.audioUrl) return;
-  const dur = audioPlayer.duration || 1;
-  const pct = (audioPlayer.currentTime / dur) * 100;
+audioEl.addEventListener("timeupdate", () => {
+  if (!currentEpisode || !currentEpisode.audioUrl) return;
+  const dur = audioEl.duration || 1;
+  const pct = (audioEl.currentTime / dur) * 100;
   document.getElementById("progressFill").style.width = `${pct}%`;
-  document.getElementById("currentTime").textContent = formatTime(audioPlayer.currentTime);
-  if (audioPlayer.duration && !isNaN(audioPlayer.duration)) {
-    document.getElementById("totalTime").textContent = formatTime(audioPlayer.duration);
-  }
+  document.getElementById("currentTime").textContent = formatTime(audioEl.currentTime);
 });
 
-audioPlayer.addEventListener("ended", finishEpisode);
+audioEl.addEventListener("ended", finishEpisode);
 
-// Clock for TTS episodes
 function startClock() {
   clearInterval(progressTimer);
   progressTimer = setInterval(() => {
-    if (!isPlaying || !currentPodcast || currentPodcast.audioUrl) return;
-    currentSeconds = Math.min(currentPodcast.duration, currentSeconds + 1);
-    const pct = (currentSeconds / currentPodcast.duration) * 100;
+    if (!isPlaying || !currentEpisode || currentEpisode.audioUrl) return;
+    currentSeconds = Math.min(currentEpisode.duration, currentSeconds + 1);
+    const pct = (currentSeconds / currentEpisode.duration) * 100;
     document.getElementById("progressFill").style.width = `${pct}%`;
     document.getElementById("currentTime").textContent = formatTime(currentSeconds);
   }, 1000);
 }
 
-// Keyboard shortcuts
-document.addEventListener("keydown", e => {
-  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
-  if (e.code === "Space") {
-    e.preventDefault();
-    togglePlay();
-  }
-  if (e.code === "ArrowRight") seek(1);
-  if (e.code === "ArrowLeft") seek(-1);
-});
-
-document.getElementById("searchInput").addEventListener("input", filterPodcasts);
-window.speechSynthesis.onvoiceschanged = () => {};
-filterPodcasts();
+// INIT
+updateAuthModal();
+syncUI();
 startClock();
